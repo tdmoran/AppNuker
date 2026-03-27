@@ -1,3 +1,20 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserdata
+xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Build artifacts
+AppCleaner.app/
+*.xcarchive/
+
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Python (legacy)
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
