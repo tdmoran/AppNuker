@@ -33,10 +33,24 @@ struct FoundFile: Identifiable, Hashable {
         case .applicationScripts: return "applescript.fill"
         case .syncedPreferences: return "arrow.triangle.2.circlepath"
         case .userLaunchAgents: return "play.circle.fill"
+        case .receipts: return "doc.plaintext.fill"
+        case .developer: return "hammer.fill"
+        case .frameworks: return "puzzlepiece.fill"
+        case .internetPlugins: return "puzzlepiece"
+        case .preferencePanes: return "slider.horizontal.3"
+        case .privilegedHelpers: return "lock.shield.fill"
+        case .services: return "wrench.fill"
+        case .inputMethods: return "keyboard.fill"
         case .systemLaunchAgents: return "play.circle"
         case .systemLaunchDaemons: return "bolt.circle.fill"
         case .systemApplicationSupport: return "folder.badge.gearshape"
         case .systemPreferences: return "gearshape.2.fill"
+        case .systemReceipts: return "doc.plaintext"
+        case .systemFrameworks: return "puzzlepiece.fill"
+        case .systemInternetPlugins: return "puzzlepiece"
+        case .systemPreferencePanes: return "slider.horizontal.3"
+        case .systemPrivilegedHelpers: return "lock.shield"
+        case .systemServices: return "wrench"
         }
     }
 
@@ -82,17 +96,33 @@ enum FileCategory: String, CaseIterable, Identifiable {
     case applicationScripts = "Application Scripts"
     case syncedPreferences = "Synced Preferences"
     case userLaunchAgents = "User Launch Agents"
+    case receipts = "Receipts"
+    case developer = "Developer"
+    case frameworks = "Frameworks"
+    case internetPlugins = "Internet Plug-Ins"
+    case preferencePanes = "Preference Panes"
+    case privilegedHelpers = "Privileged Helpers"
+    case services = "Services"
+    case inputMethods = "Input Methods"
     case systemLaunchAgents = "System Launch Agents"
     case systemLaunchDaemons = "System Launch Daemons"
     case systemApplicationSupport = "System Application Support"
     case systemPreferences = "System Preferences"
+    case systemReceipts = "System Receipts"
+    case systemFrameworks = "System Frameworks"
+    case systemInternetPlugins = "System Internet Plug-Ins"
+    case systemPreferencePanes = "System Preference Panes"
+    case systemPrivilegedHelpers = "System Privileged Helpers"
+    case systemServices = "System Services"
 
     var id: String { rawValue }
 
     var requiresSudo: Bool {
         switch self {
         case .systemLaunchAgents, .systemLaunchDaemons,
-             .systemApplicationSupport, .systemPreferences:
+             .systemApplicationSupport, .systemPreferences,
+             .systemReceipts, .systemFrameworks, .systemInternetPlugins,
+             .systemPreferencePanes, .systemPrivilegedHelpers, .systemServices:
             return true
         default:
             return false

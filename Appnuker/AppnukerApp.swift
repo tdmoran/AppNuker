@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct AppCleanerApp: App {
+struct AppnukerApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @Environment(\.openWindow) private var openWindow
 
@@ -16,13 +16,13 @@ struct AppCleanerApp: App {
             CommandGroup(replacing: .newItem) {}
 
             CommandGroup(replacing: .appInfo) {
-                Button("About AppCleaner") {
+                Button("About Appnuker") {
                     openWindow(id: "about")
                 }
             }
         }
 
-        Window("About AppCleaner", id: "about") {
+        Window("About Appnuker", id: "about") {
             AboutView()
         }
         .windowStyle(.titleBar)

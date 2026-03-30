@@ -9,7 +9,7 @@ struct FileGroup: Identifiable {
 
 /// List of found files with search, sort, grouping, and checkboxes.
 struct FileListView: View {
-    @ObservedObject var viewModel: AppCleanerViewModel
+    @ObservedObject var viewModel: AppnukerViewModel
 
     /// When sorting by category, group files into sections.
     private var groups: [FileGroup] {

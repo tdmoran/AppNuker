@@ -19,11 +19,36 @@ struct AppScanner {
             (home.appendingPathComponent("Library/Application Scripts"), .applicationScripts),
             (home.appendingPathComponent("Library/SyncedPreferences"), .syncedPreferences),
             (home.appendingPathComponent("Library/LaunchAgents"), .userLaunchAgents),
+            (home.appendingPathComponent("Library/Receipts"), .receipts),
+            (home.appendingPathComponent("Library/Developer"), .developer),
+            (home.appendingPathComponent("Library/Frameworks"), .frameworks),
+            (home.appendingPathComponent("Library/Internet Plug-Ins"), .internetPlugins),
+            (home.appendingPathComponent("Library/PreferencePanes"), .preferencePanes),
+            (home.appendingPathComponent("Library/PrivilegedHelperTools"), .privilegedHelpers),
+            (home.appendingPathComponent("Library/Services"), .services),
+            (home.appendingPathComponent("Library/InputMethods"), .inputMethods),
             (URL(fileURLWithPath: "/Library/LaunchAgents"), .systemLaunchAgents),
             (URL(fileURLWithPath: "/Library/LaunchDaemons"), .systemLaunchDaemons),
             (URL(fileURLWithPath: "/Library/Application Support"), .systemApplicationSupport),
             (URL(fileURLWithPath: "/Library/Preferences"), .systemPreferences),
+            (URL(fileURLWithPath: "/Library/Receipts"), .systemReceipts),
+            (URL(fileURLWithPath: "/Library/Frameworks"), .systemFrameworks),
+            (URL(fileURLWithPath: "/Library/Internet Plug-Ins"), .systemInternetPlugins),
+            (URL(fileURLWithPath: "/Library/PreferencePanes"), .systemPreferencePanes),
+            (URL(fileURLWithPath: "/Library/PrivilegedHelperTools"), .systemPrivilegedHelpers),
+            (URL(fileURLWithPath: "/Library/Services"), .systemServices),
         ]
+    }
+
+    /// Prefixes that indicate Apple/OS-owned files — never delete these.
+    private static let protectedPrefixes = [
+        "com.apple.", "com.apple-", "group.com.apple.",
+    ]
+
+    /// Returns true if the file is an Apple/OS system component that should never be removed.
+    private static func isProtectedSystemFile(_ name: String) -> Bool {
+        let lower = name.lowercased()
+        return protectedPrefixes.contains { lower.hasPrefix($0) }
     }
 
     /// Check whether a filename matches the bundle ID or app name.
@@ -42,18 +67,18 @@ struct AppScanner {
         }
 
         // Match on significant bundle ID components (skip generic "com", "org", etc.)
-        let genericPrefixes: Set<String> = ["com", "org", "net", "io", "app", "me", "co", "dev"]
+        let genericPrefixes: Set<String> = ["com", "org", "net", "io", "app", "me", "co", "dev", "mac", "macos"]
         let components = bidLower.split(separator: ".")
         for component in components {
             let comp = String(component)
-            if comp.count >= 4 && !genericPrefixes.contains(comp) && nameLower.contains(comp) {
+            if comp.count >= 3 && !genericPrefixes.contains(comp) && nameLower.contains(comp) {
                 return true
             }
         }
 
-        // App display name — require >= 5 chars to avoid "Mail" matching "Gmail" etc.
+        // App display name — require >= 4 chars to avoid very short name false positives
         let appLower = appName.lowercased()
-        if appLower.count >= 5 && nameLower.contains(appLower) {
+        if appLower.count >= 4 && nameLower.contains(appLower) {
             return true
         }
 
@@ -87,7 +112,10 @@ struct AppScanner {
             ) else { continue }
 
             for entry in entries {
-                if matches(name: entry.lastPathComponent, bundleID: bundleID, appName: appName) {
+                let entryName = entry.lastPathComponent
+                // Never touch Apple/OS system files
+                if isProtectedSystemFile(entryName) { continue }
+                if matches(name: entryName, bundleID: bundleID, appName: appName) {
                     results.append(FoundFile(
                         path: entry,
                         category: location.category,

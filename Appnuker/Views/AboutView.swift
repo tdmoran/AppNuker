@@ -14,7 +14,7 @@ struct AboutView: View {
                 .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
 
             // App name
-            Text("AppCleaner")
+            Text("Appnuker")
                 .font(.title)
                 .fontWeight(.bold)
 

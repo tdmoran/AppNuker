@@ -3,7 +3,7 @@ import UniformTypeIdentifiers
 
 /// Beautiful drag-and-drop landing zone with animated visual feedback.
 struct DropZoneView: View {
-    @ObservedObject var viewModel: AppCleanerViewModel
+    @ObservedObject var viewModel: AppnukerViewModel
     @State private var isTargeted = false
     @State private var appeared = false
     @State private var iconBounce = false

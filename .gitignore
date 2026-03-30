@@ -6,7 +6,7 @@ xcuserdata/
 *.xcworkspace/xcuserdata/
 
 # Build artifacts
-AppCleaner.app/
+Appnuker.app/
 *.xcarchive/
 
 # macOS

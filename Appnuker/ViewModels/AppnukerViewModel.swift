@@ -11,9 +11,9 @@ enum SortOrder: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
-/// Main view model driving the app cleaner UI.
+/// Main view model driving the Appnuker UI.
 @MainActor
-final class AppCleanerViewModel: ObservableObject {
+final class AppnukerViewModel: ObservableObject {
 
     enum State: Equatable {
         case idle
@@ -37,17 +37,17 @@ final class AppCleanerViewModel: ObservableObject {
     var windowTitle: String {
         switch state {
         case .idle:
-            return "AppCleaner"
+            return "Appnuker"
         case .scanning:
             return appInfo.map { "Scanning \($0.displayName)..." } ?? "Scanning..."
         case .results:
-            return appInfo.map { "\($0.displayName) — \(foundFiles.count) items" } ?? "AppCleaner"
+            return appInfo.map { "\($0.displayName) — \(foundFiles.count) items" } ?? "Appnuker"
         case .removing:
             return "Removing..."
         case .done:
             return "Cleanup Complete"
         case .error:
-            return "AppCleaner"
+            return "Appnuker"
         }
     }
 

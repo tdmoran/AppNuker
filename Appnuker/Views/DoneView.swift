@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Animated completion summary showing freed space.
 struct DoneView: View {
-    @ObservedObject var viewModel: AppCleanerViewModel
+    @ObservedObject var viewModel: AppnukerViewModel
     @State private var appeared = false
     @State private var checkScale: CGFloat = 0
 

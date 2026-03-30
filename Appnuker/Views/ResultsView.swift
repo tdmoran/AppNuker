@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Main results view with file list, detail pane, and action toolbar.
 struct ResultsView: View {
-    @ObservedObject var viewModel: AppCleanerViewModel
+    @ObservedObject var viewModel: AppnukerViewModel
     @State private var showConfirmation = false
     @State private var appeared = false
 

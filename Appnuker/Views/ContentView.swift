@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Root view that switches between states with smooth transitions.
 struct ContentView: View {
-    @StateObject private var viewModel = AppCleanerViewModel()
+    @StateObject private var viewModel = AppnukerViewModel()
 
     var body: some View {
         ZStack {
